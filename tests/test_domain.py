@@ -9,6 +9,7 @@ from my_clipboard.domain import (
     display_text_for_snippet,
     find_folder,
     find_snippet,
+    normalize_data,
     snippets_for_folder,
     update_folder,
     update_snippet,
@@ -21,6 +22,18 @@ def test_create_empty_data_returns_expected_shape():
         "snippets": [],
         "clipboard_history": [],
     }
+
+
+def test_normalize_data_keeps_only_clipboard_history_strings():
+    data = normalize_data(
+        {
+            "folders": [],
+            "snippets": [],
+            "clipboard_history": ["one", {"bad": "shape"}, "two"],
+        }
+    )
+
+    assert data["clipboard_history"] == ["one", "two"]
 
 
 def test_add_update_delete_folder():

@@ -16,14 +16,10 @@ class Snippet(TypedDict):
     folder_id: str | None
 
 
-class ClipboardHistoryRecord(TypedDict, total=False):
-    id: str
-
-
 class AppData(TypedDict):
     folders: list[Folder]
     snippets: list[Snippet]
-    clipboard_history: list[ClipboardHistoryRecord]
+    clipboard_history: list[str]
 
 
 def create_empty_data() -> AppData:
@@ -53,8 +49,8 @@ def normalize_data(raw: object) -> AppData:
     raw_history = raw.get("clipboard_history", [])
     if isinstance(raw_history, list):
         data["clipboard_history"] = [
-            item for item in raw_history if isinstance(item, dict)
-        ]
+            item for item in raw_history if isinstance(item, str)
+        ][:10]
 
     return data
 
