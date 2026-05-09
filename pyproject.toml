@@ -1,0 +1,18 @@
+[project]
+name = "my-clipboard"
+version = "0.1.0"
+description = "Windows tray clipboard snippet helper"
+requires-python = ">=3.11"
+dependencies = [
+  "PySide6",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pyinstaller",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
