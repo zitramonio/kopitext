@@ -10,6 +10,15 @@ def test_record_clipboard_text_adds_new_text_to_front():
     assert data["clipboard_history"] == ["hello"]
 
 
+def test_record_clipboard_text_preserves_text_edges_and_newline():
+    data = create_empty_data()
+
+    changed = record_clipboard_text(data, " hello\n ")
+
+    assert changed is True
+    assert data["clipboard_history"] == [" hello\n "]
+
+
 def test_record_clipboard_text_ignores_blank_text():
     data = create_empty_data()
 
@@ -22,9 +31,10 @@ def test_record_clipboard_text_ignores_consecutive_duplicate():
     data = create_empty_data()
 
     assert record_clipboard_text(data, "hello") is True
+    assert record_clipboard_text(data, " hello ") is True
     assert record_clipboard_text(data, " hello ") is False
 
-    assert data["clipboard_history"] == ["hello"]
+    assert data["clipboard_history"] == [" hello ", "hello"]
 
 
 def test_record_clipboard_text_keeps_maximum_ten_items():

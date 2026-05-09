@@ -56,7 +56,8 @@ class SnippetDialog(QDialog):
         self.setWindowTitle("Фраза")
 
         self.title_input = QLineEdit(title)
-        self.text_input = QTextEdit(text)
+        self.text_input = QTextEdit()
+        self.text_input.setPlainText(text)
         self.folder_input = QComboBox()
         self.folder_input.addItem("Без папки", None)
         for folder in folders or []:
@@ -82,12 +83,12 @@ class SnippetDialog(QDialog):
     def value(self) -> dict[str, str | None]:
         return {
             "title": self.title_input.text().strip(),
-            "text": self.text_input.toPlainText().strip(),
+            "text": self.text_input.toPlainText(),
             "folder_id": self.folder_input.currentData(),
         }
 
     def accept(self) -> None:
-        if not self.value()["text"]:
+        if not self.text_input.toPlainText().strip():
             QMessageBox.warning(self, "Фраза", "Текст фразы обязателен.")
             return
         super().accept()

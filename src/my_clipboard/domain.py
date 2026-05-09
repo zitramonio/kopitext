@@ -56,14 +56,13 @@ def normalize_data(raw: object) -> AppData:
 
 
 def record_clipboard_text(data: AppData, text: str) -> bool:
-    clean_text = text.strip()
-    if not clean_text:
+    if not text.strip():
         return False
 
-    if data["clipboard_history"] and data["clipboard_history"][0] == clean_text:
+    if data["clipboard_history"] and data["clipboard_history"][0] == text:
         return False
 
-    data["clipboard_history"] = [clean_text, *data["clipboard_history"]][:10]
+    data["clipboard_history"] = [text, *data["clipboard_history"]][:10]
     return True
 
 
@@ -206,7 +205,6 @@ def _require_folder_name(name: str) -> str:
 
 
 def _require_snippet_text(text: str) -> str:
-    snippet_text = text.strip()
-    if not snippet_text:
+    if not text.strip():
         raise ValueError("Snippet text is required.")
-    return snippet_text
+    return text
