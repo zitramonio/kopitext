@@ -55,6 +55,18 @@ def normalize_data(raw: object) -> AppData:
     return data
 
 
+def record_clipboard_text(data: AppData, text: str) -> bool:
+    clean_text = text.strip()
+    if not clean_text:
+        return False
+
+    if data["clipboard_history"] and data["clipboard_history"][0] == clean_text:
+        return False
+
+    data["clipboard_history"] = [clean_text, *data["clipboard_history"]][:10]
+    return True
+
+
 def add_folder(data: AppData, name: str) -> Folder:
     folder_name = _require_folder_name(name)
     folder = {"id": uuid4().hex, "name": folder_name}
