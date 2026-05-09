@@ -20,4 +20,4 @@ python -m my_clipboard
 .\scripts\build.ps1
 ```
 
-`.\scripts\build.ps1` is a roadmap command and will be available after implementation Task 9 adds the build script.
+The built executable is written to `dist\MyClipboard\MyClipboard.exe`.
