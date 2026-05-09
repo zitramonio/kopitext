@@ -17,4 +17,14 @@ if (Test-Path $localPython) {
     --collect-all PySide6 `
     src/my_clipboard/__main__.py
 
-Write-Host "Built dist\MyClipboard\MyClipboard.exe"
+$exePath = "dist\MyClipboard\MyClipboard.exe"
+
+if ($LASTEXITCODE -ne 0) {
+    throw "PyInstaller failed with exit code $LASTEXITCODE"
+}
+
+if (-not (Test-Path $exePath)) {
+    throw "Expected executable was not found: $exePath"
+}
+
+Write-Host "Built $exePath"
