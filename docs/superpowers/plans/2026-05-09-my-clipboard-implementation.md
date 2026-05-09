@@ -46,6 +46,7 @@ C:/Projects/my_clipboard/
         popup.py
         style.py
   tests/
+    .gitkeep
     test_app_paths.py
     test_autostart.py
     test_clipboard_history.py
@@ -77,6 +78,7 @@ Responsibilities:
 - Create: `C:/Projects/my_clipboard/pyproject.toml`
 - Create: `C:/Projects/my_clipboard/src/my_clipboard/__init__.py`
 - Create: `C:/Projects/my_clipboard/src/my_clipboard/ui/__init__.py`
+- Create: `C:/Projects/my_clipboard/tests/.gitkeep`
 
 - [ ] **Step 1: Initialize git**
 
@@ -186,7 +188,7 @@ Expected: pytest runs and reports no tests collected or all tests passing.
 Run:
 
 ```powershell
-git add .gitignore README.md pyproject.toml src/my_clipboard/__init__.py src/my_clipboard/ui/__init__.py
+git add .gitignore README.md pyproject.toml src/my_clipboard/__init__.py src/my_clipboard/ui/__init__.py tests/.gitkeep
 git commit -m "chore: initialize python project"
 ```
 
