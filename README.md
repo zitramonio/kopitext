@@ -12,8 +12,12 @@ python -m pytest
 python -m my_clipboard
 ```
 
+`python -m my_clipboard` is a roadmap command and will be available after implementation Task 8 adds the application entry point.
+
 ## Build
 
 ```powershell
 .\scripts\build.ps1
 ```
+
+`.\scripts\build.ps1` is a roadmap command and will be available after implementation Task 9 adds the build script.
