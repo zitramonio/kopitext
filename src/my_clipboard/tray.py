@@ -36,8 +36,9 @@ class TrayController:
         self._settings_callback = settings_callback
 
         self._tray = QSystemTrayIcon(create_default_icon())
+        self._menu = self._create_menu()
         self._tray.setToolTip("My Clipboard")
-        self._tray.setContextMenu(self._create_menu())
+        self._tray.setContextMenu(self._menu)
         self._tray.activated.connect(self._handle_activated)
 
     def show(self) -> None:
