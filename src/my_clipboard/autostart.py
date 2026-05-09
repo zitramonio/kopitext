@@ -9,7 +9,7 @@ RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
 
 def build_run_command(exe_path: str | Path | None = None) -> str:
-    path = Path(sys.argv[0]) if exe_path is None else Path(exe_path)
+    path = Path(sys.executable) if exe_path is None else Path(exe_path)
 
     return f'"{path}"'
 
