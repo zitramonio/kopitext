@@ -36,14 +36,27 @@ def test_load_settings_returns_defaults_for_non_dict_json(tmp_path):
     assert load_settings(path) == DEFAULT_SETTINGS
 
 
-def test_load_settings_coerces_values_from_dict(tmp_path):
+def test_load_settings_keeps_bool_values_from_dict(tmp_path):
     path = tmp_path / "settings.json"
     path.write_text(
-        '{"autostart_enabled": 1, "clipboard_history_enabled": ""}',
+        '{"autostart_enabled": true, "clipboard_history_enabled": false}',
         encoding="utf-8",
     )
 
     assert load_settings(path) == {
         "autostart_enabled": True,
         "clipboard_history_enabled": False,
+    }
+
+
+def test_load_settings_uses_defaults_for_non_bool_values(tmp_path):
+    path = tmp_path / "settings.json"
+    path.write_text(
+        '{"autostart_enabled": "true", "clipboard_history_enabled": "false"}',
+        encoding="utf-8",
+    )
+
+    assert load_settings(path) == {
+        "autostart_enabled": False,
+        "clipboard_history_enabled": True,
     }

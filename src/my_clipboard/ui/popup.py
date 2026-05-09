@@ -129,6 +129,7 @@ class PopupWindow(QWidget):
                 self._current_folder_id = None
 
         if self._showing_history:
+            self._add_item("Очистить историю", {"type": "clear_history"}, "")
             for text in self._data["clipboard_history"]:
                 self._add_item(text, {"type": "history", "text": text}, query)
             return
@@ -194,6 +195,18 @@ class PopupWindow(QWidget):
         if item_type == "history":
             self._callbacks["copy_text"](payload["text"])
             self.hide()
+            return
+
+        if item_type == "clear_history":
+            answer = QMessageBox.question(
+                self,
+                "Очистить историю",
+                "Очистить историю буфера обмена?",
+            )
+            if answer == QMessageBox.StandardButton.Yes:
+                self._data["clipboard_history"].clear()
+                self._callbacks["save"]()
+                self.refresh()
 
     def contextMenuEvent(self, event) -> None:
         item = self.list_widget.itemAt(self.list_widget.mapFromGlobal(event.globalPos()))

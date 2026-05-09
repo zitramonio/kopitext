@@ -23,6 +23,13 @@ def _default_settings() -> Settings:
     }
 
 
+def _strict_bool_setting(raw: dict, key: str) -> bool:
+    value = raw.get(key, DEFAULT_SETTINGS[key])
+    if isinstance(value, bool):
+        return value
+    return DEFAULT_SETTINGS[key]
+
+
 def load_settings(path: Path) -> Settings:
     if not path.exists():
         return _default_settings()
@@ -36,14 +43,10 @@ def load_settings(path: Path) -> Settings:
         return _default_settings()
 
     return {
-        "autostart_enabled": bool(
-            raw.get("autostart_enabled", DEFAULT_SETTINGS["autostart_enabled"])
-        ),
-        "clipboard_history_enabled": bool(
-            raw.get(
-                "clipboard_history_enabled",
-                DEFAULT_SETTINGS["clipboard_history_enabled"],
-            )
+        "autostart_enabled": _strict_bool_setting(raw, "autostart_enabled"),
+        "clipboard_history_enabled": _strict_bool_setting(
+            raw,
+            "clipboard_history_enabled",
         ),
     }
 
