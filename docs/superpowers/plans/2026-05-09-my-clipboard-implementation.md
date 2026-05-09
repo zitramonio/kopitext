@@ -26,7 +26,6 @@ C:/Projects/my_clipboard/
   .gitignore
   README.md
   pyproject.toml
-  pytest.ini
   scripts/
     build.ps1
   src/
@@ -76,7 +75,6 @@ Responsibilities:
 - Create: `C:/Projects/my_clipboard/.gitignore`
 - Create: `C:/Projects/my_clipboard/README.md`
 - Create: `C:/Projects/my_clipboard/pyproject.toml`
-- Create: `C:/Projects/my_clipboard/pytest.ini`
 - Create: `C:/Projects/my_clipboard/src/my_clipboard/__init__.py`
 - Create: `C:/Projects/my_clipboard/src/my_clipboard/ui/__init__.py`
 
@@ -131,17 +129,7 @@ pythonpath = ["src"]
 testpaths = ["tests"]
 ```
 
-- [ ] **Step 4: Create `pytest.ini`**
-
-Write:
-
-```ini
-[pytest]
-pythonpath = src
-testpaths = tests
-```
-
-- [ ] **Step 5: Create package markers**
+- [ ] **Step 4: Create package markers**
 
 Write `src/my_clipboard/__init__.py`:
 
@@ -157,7 +145,7 @@ Write `src/my_clipboard/ui/__init__.py`:
 """Qt user interface modules."""
 ```
 
-- [ ] **Step 6: Create `README.md`**
+- [ ] **Step 5: Create `README.md`**
 
 Write:
 
@@ -183,7 +171,7 @@ python -m my_clipboard
 ```
 ````
 
-- [ ] **Step 7: Run baseline test command**
+- [ ] **Step 6: Run baseline test command**
 
 Run:
 
@@ -193,12 +181,12 @@ python -m pytest
 
 Expected: pytest runs and reports no tests collected or all tests passing.
 
-- [ ] **Step 8: Commit**
+- [ ] **Step 7: Commit**
 
 Run:
 
 ```powershell
-git add .gitignore README.md pyproject.toml pytest.ini src/my_clipboard/__init__.py src/my_clipboard/ui/__init__.py
+git add .gitignore README.md pyproject.toml src/my_clipboard/__init__.py src/my_clipboard/ui/__init__.py
 git commit -m "chore: initialize python project"
 ```
 
