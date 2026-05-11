@@ -16,3 +16,6 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+my_clipboard = ["assets/*.ico"]

@@ -6,5 +6,31 @@
 - 2026-05-09: Companion preview запускался на `http://localhost:52341`; вариант интерфейса B выбран пользователем.
 - 2026-05-09: Пользователь подтвердил spec.
 - 2026-05-09: Создан implementation plan: `docs/superpowers/plans/2026-05-09-my-clipboard-implementation.md`.
-- Текущее состояние: проект пока без исходного кода; есть контекст, design spec и implementation plan.
-- С чего продолжать: выбрать Subagent-Driven или Inline Execution и начать выполнение плана с `Task 0`.
+- 2026-05-09: Пользователь выбрал режим Subagent-Driven.
+- 2026-05-09: Создан git-репозиторий, реализация велась в worktree `feature/my-clipboard-v1`.
+- 2026-05-09: Реализована v1: domain/storage/settings/autostart/clipboard history/UI/tray/build.
+- 2026-05-09: По итогам review исправлены:
+  - сохранение raw-текста фраз и history без trim;
+  - lifetime меню трея через `TrayController._menu`;
+  - очистка history и строгая нормализация bool-настроек.
+- 2026-05-09: Ветка `feature/my-clipboard-v1` слита в `master` fast-forward на коммит `9b18475`, worktree и feature-ветка удалены.
+- 2026-05-09: В корне проекта создана `.venv`, зависимости установлены, собран `dist\MyClipboard\MyClipboard.exe`.
+- 2026-05-09: Проверки на `master`: 36 pytest passed, build ok, exe smoke ok.
+- 2026-05-11: Внесены UI/packaging-правки:
+  - `Буфер обмена` всегда первый в корневом списке;
+  - папки отображаются выше фраз;
+  - `Папка:` заменено на стандартную Qt-иконку папки;
+  - `tray_icon_variant3.ico` добавлен в `src/my_clipboard/assets/` и подключен для tray/exe.
+- 2026-05-11: Добавлены/обновлены тесты `tests/test_popup.py` и `tests/test_tray.py`.
+- 2026-05-11: Проверки после UI/packaging-правок: 38 pytest passed, build ok, exe smoke ok.
+- 2026-05-11: Иконка `tray_icon_variant3.ico` переработана повторно: основной рисунок агрессивно увеличен на весь tray-кадр, голубой артефакт слева снизу удален.
+- 2026-05-11: После финальной переработки иконки проверки повторены: 38 pytest passed, build ok, hash asset-иконки в `dist` совпадает с `src`, exe smoke ok.
+- 2026-05-11: Пользователь подтвердил, что финальная иконка теперь выглядит хорошо; первая версия готова.
+- 2026-05-11: Оптимизирована сборка под будущий установщик меньше 100 МБ:
+  - из PyInstaller-команды удален `--collect-all PySide6`, который тащил весь Qt/WebEngine;
+  - сборка перенесена в `dist\staging\MyClipboard`, чтобы не трогать запущенную первую версию в `dist\MyClipboard`;
+  - добавлены `dist\MyClipboard.zip`, Inno Setup сценарий `installer\MyClipboard.iss` и проверка лимита `100 МБ`.
+- 2026-05-11: Установлен Inno Setup 6.7.1 через `winget`; build-скрипт ищет `ISCC.exe` в PATH и стандартных путях установки.
+- 2026-05-11: Проверки после оптимизации сборки: 38 pytest passed, `.\scripts\build.ps1` ok, `dist\installer\MyClipboardSetup.exe` = 31.60 МБ, `dist\MyClipboard.zip` = 45.31 МБ, staging folder = 111.23 МБ.
+- Текущее состояние: v1 готова, установщик меньше 100 МБ собран, есть незакоммиченные UI/packaging/context-правки и локальные build-артефакты в `dist`.
+- С чего продолжать в новом чате: сначала прочитать `context/project.md`, `context/decisions.md`, `context/tasks.md`, `context/session.md`; затем решить, коммитить ли текущие изменения или переходить к следующей задаче.

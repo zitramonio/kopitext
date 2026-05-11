@@ -1,10 +1,32 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from pathlib import Path
+import sys
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon, QWidget
+
+TRAY_ICON_FILENAME = "tray_icon_variant3.ico"
+
+
+def tray_icon_path() -> Path:
+    frozen_root = getattr(sys, "_MEIPASS", None)
+    if frozen_root:
+        frozen_path = Path(frozen_root) / "my_clipboard" / "assets" / TRAY_ICON_FILENAME
+        if frozen_path.exists():
+            return frozen_path
+
+    return Path(__file__).resolve().parent / "assets" / TRAY_ICON_FILENAME
+
+
+def create_tray_icon() -> QIcon:
+    icon = QIcon(str(tray_icon_path()))
+    if not icon.isNull():
+        return icon
+
+    return create_default_icon()
 
 
 def create_default_icon() -> QIcon:
@@ -35,7 +57,7 @@ class TrayController:
         self._quit_callback = quit_callback
         self._settings_callback = settings_callback
 
-        self._tray = QSystemTrayIcon(create_default_icon())
+        self._tray = QSystemTrayIcon(create_tray_icon())
         self._menu = self._create_menu()
         self._tray.setToolTip("My Clipboard")
         self._tray.setContextMenu(self._menu)

@@ -4,7 +4,7 @@ from collections.abc import Callable
 from typing import TypedDict
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction
+from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLineEdit,
@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QMenu,
     QMessageBox,
     QPushButton,
+    QStyle,
     QVBoxLayout,
     QWidget,
 )
@@ -64,6 +65,9 @@ class PopupWindow(QWidget):
         self._callbacks = callbacks
         self._current_folder_id: str | None = None
         self._showing_history = False
+        self._folder_icon = self.style().standardIcon(
+            QStyle.StandardPixmap.SP_DirIcon
+        )
 
         self.setObjectName("popup")
         self.setFixedSize(360, 460)
@@ -135,17 +139,18 @@ class PopupWindow(QWidget):
             return
 
         if self._current_folder_id is None:
-            for folder in self._data["folders"]:
-                self._add_item(
-                    f"Папка: {folder['name']}",
-                    {"type": "folder", "id": folder["id"]},
-                    query,
-                )
             self._add_item(
                 "Буфер обмена",
                 {"type": "clipboard"},
-                query,
+                "",
             )
+            for folder in self._data["folders"]:
+                self._add_item(
+                    folder["name"],
+                    {"type": "folder", "id": folder["id"]},
+                    query,
+                    self._folder_icon,
+                )
             snippets = snippets_for_folder(self._data, None)
         else:
             snippets = snippets_for_folder(self._data, self._current_folder_id)
@@ -157,11 +162,19 @@ class PopupWindow(QWidget):
                 query,
             )
 
-    def _add_item(self, text: str, payload: ItemPayload, query: str) -> None:
+    def _add_item(
+        self,
+        text: str,
+        payload: ItemPayload,
+        query: str,
+        icon: QIcon | None = None,
+    ) -> None:
         if query and query not in text.casefold():
             return
 
         item = QListWidgetItem(text)
+        if icon is not None:
+            item.setIcon(icon)
         item.setData(Qt.ItemDataRole.UserRole, payload)
         self.list_widget.addItem(item)
 
