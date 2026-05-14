@@ -14,8 +14,13 @@
   - Сборка `.exe` без консоли через `scripts/build.ps1`.
   - Оптимизированная упаковка без `--collect-all PySide6`.
   - Portable zip `dist\MyClipboard.zip` и Inno Setup установщик `dist\installer\MyClipboardSetup.exe`.
+  - В истории буфера нет кнопки очистки.
+  - Popup при каждом новом открытии сбрасывается в корневой список.
+  - Popup скрывается при клике в любую другую область экрана.
+  - Длинные строки в списке обрезаются с `...`, горизонтальный scrollbar отключен, вертикальный scrollbar стилизован.
 - Проверено:
-  - `.\.venv\Scripts\python -m pytest -v` -> 38 passed.
+  - `.\.venv\Scripts\python -m pytest` -> 42 passed.
+  - `.\.venv\Scripts\python -m pytest tests\test_popup.py -v` -> 5 passed.
   - `.\scripts\build.ps1` -> создан staging exe, portable zip и Inno Setup установщик.
   - Asset иконки попал в `dist\staging\MyClipboard\_internal\my_clipboard\assets\tray_icon_variant3.ico`.
   - Hash asset-иконки в `src` совпадает с asset-иконкой в staging-сборке.
@@ -25,6 +30,7 @@
   - `dist\MyClipboard.zip` -> 45.31 МБ.
   - `dist\staging\MyClipboard` -> 111.23 МБ распаковано.
 - TODO:
-  - В новом чате решить, коммитить ли текущие незакоммиченные изменения v1.
+  - Решить, коммитить ли текущие незакоммиченные popup/style/test правки.
+  - При желании удалить или явно оставить корневой незакоммиченный дубль `tray_icon_variant3.ico`.
   - При необходимости добавить README-раздел про privacy: local-only, путь хранения, отключение и очистка history.
 - Следующий шаг: в новом чате продолжать от текущего состояния проекта; сначала прочитать `context/session.md`, `context/tasks.md`, `context/decisions.md`.

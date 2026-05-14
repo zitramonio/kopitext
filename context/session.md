@@ -32,5 +32,13 @@
   - добавлены `dist\MyClipboard.zip`, Inno Setup сценарий `installer\MyClipboard.iss` и проверка лимита `100 МБ`.
 - 2026-05-11: Установлен Inno Setup 6.7.1 через `winget`; build-скрипт ищет `ISCC.exe` в PATH и стандартных путях установки.
 - 2026-05-11: Проверки после оптимизации сборки: 38 pytest passed, `.\scripts\build.ps1` ok, `dist\installer\MyClipboardSetup.exe` = 31.60 МБ, `dist\MyClipboard.zip` = 45.31 МБ, staging folder = 111.23 МБ.
-- Текущее состояние: v1 готова, установщик меньше 100 МБ собран, есть незакоммиченные UI/packaging/context-правки и локальные build-артефакты в `dist`.
-- С чего продолжать в новом чате: сначала прочитать `context/project.md`, `context/decisions.md`, `context/tasks.md`, `context/session.md`; затем решить, коммитить ли текущие изменения или переходить к следующей задаче.
+- 2026-05-11: UI/packaging/context-правки закоммичены в `master`: `507ccac build: add slim installer packaging`.
+- 2026-05-12: Исправлены замечания по popup:
+  - убрана кнопка `Очистить историю` из списка истории буфера;
+  - при каждом новом показе popup открывается корневой список, а не последняя папка/история;
+  - отключен горизонтальный scrollbar для длинных строк, добавлен `ElideRight`;
+  - добавлен аккуратный стиль вертикального scrollbar вместо черных нативных полос.
+- 2026-05-12: Popup теперь скрывается при деактивации окна (`QEvent.WindowDeactivate`), то есть при клике в любую другую область экрана; активные popup-меню и модальные диалоги не закрывают окно преждевременно.
+- 2026-05-12: Проверки после popup-правок: `tests\test_popup.py` -> 5 passed, полный pytest -> 42 passed, `.\scripts\build.ps1` ok, `dist\installer\MyClipboardSetup.exe` = 31.60 МБ.
+- Текущее состояние: v1 готова, установщик меньше 100 МБ собран, есть незакоммиченные popup/style/test правки и локальные build-артефакты в `dist`; корневой `tray_icon_variant3.ico` остается незакоммиченным дублем asset-файла.
+- С чего продолжать в новом чате: сначала прочитать `context/project.md`, `context/decisions.md`, `context/tasks.md`, `context/session.md`; затем решить, коммитить ли текущие popup-правки или переходить к следующей задаче.

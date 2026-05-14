@@ -3,9 +3,10 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TypedDict
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import (
+    QApplication,
     QHBoxLayout,
     QLineEdit,
     QListWidget,
@@ -96,6 +97,10 @@ class PopupWindow(QWidget):
         top_layout.addWidget(self.settings_button)
 
         self.list_widget = QListWidget()
+        self.list_widget.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+        self.list_widget.setTextElideMode(Qt.TextElideMode.ElideRight)
         self.list_widget.itemClicked.connect(self.handle_item_clicked)
 
         layout = QVBoxLayout(self)
@@ -109,6 +114,20 @@ class PopupWindow(QWidget):
     def focusOutEvent(self, event) -> None:
         self.hide()
         super().focusOutEvent(event)
+
+    def showEvent(self, event) -> None:
+        self.show_root()
+        super().showEvent(event)
+
+    def event(self, event) -> bool:
+        if event.type() == QEvent.Type.WindowDeactivate:
+            if (
+                QApplication.activePopupWidget() is None
+                and QApplication.activeModalWidget() is None
+            ):
+                self.hide()
+
+        return super().event(event)
 
     def show_root(self) -> None:
         self._current_folder_id = None
@@ -133,7 +152,6 @@ class PopupWindow(QWidget):
                 self._current_folder_id = None
 
         if self._showing_history:
-            self._add_item("Очистить историю", {"type": "clear_history"}, "")
             for text in self._data["clipboard_history"]:
                 self._add_item(text, {"type": "history", "text": text}, query)
             return
@@ -209,17 +227,6 @@ class PopupWindow(QWidget):
             self._callbacks["copy_text"](payload["text"])
             self.hide()
             return
-
-        if item_type == "clear_history":
-            answer = QMessageBox.question(
-                self,
-                "Очистить историю",
-                "Очистить историю буфера обмена?",
-            )
-            if answer == QMessageBox.StandardButton.Yes:
-                self._data["clipboard_history"].clear()
-                self._callbacks["save"]()
-                self.refresh()
 
     def contextMenuEvent(self, event) -> None:
         item = self.list_widget.itemAt(self.list_widget.mapFromGlobal(event.globalPos()))

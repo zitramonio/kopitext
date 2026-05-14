@@ -1,11 +1,50 @@
-.venv/
+# Python cache
 __pycache__/
-*.pyc
-.pytest_cache/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging and build output
 build/
 dist/
-*.spec
-*.log
 *.egg-info/
+*.spec
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Type checker and tool caches
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Local app/runtime data
+*.log
+*.tmp
+*.bak
+
+# Local workspace tooling
 .superpowers/
 .worktrees/
+
+# IDE/editor and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated local icon copy; keep packaged assets under src/my_clipboard/assets tracked.
+/tray_icon_variant3.ico
