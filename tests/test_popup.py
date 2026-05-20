@@ -115,6 +115,26 @@ def test_popup_list_does_not_use_horizontal_scrollbar(monkeypatch):
     assert popup.list_widget.textElideMode() == Qt.TextElideMode.ElideRight
 
 
+def test_untitled_multiline_snippet_is_displayed_as_single_line(monkeypatch):
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
+    app = QApplication.instance() or QApplication([])
+    data = create_empty_data()
+    add_snippet(data, text="Первая строка\n\nВторая строка\tс табом")
+
+    popup = PopupWindow(
+        data,
+        {"autostart_enabled": False, "clipboard_history_enabled": True},
+        {
+            "save": lambda: None,
+            "copy_text": lambda text: None,
+            "update_settings": lambda value: None,
+        },
+    )
+
+    assert app is not None
+    assert popup.list_widget.item(1).text() == "Первая строка Вторая строка с табом"
+
+
 def test_popup_hides_when_window_deactivates(monkeypatch):
     monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
     app = QApplication.instance() or QApplication([])

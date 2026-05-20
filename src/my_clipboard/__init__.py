@@ -1,3 +1,3 @@
-"""My Clipboard desktop application."""
+"""KopiText desktop application."""
 
 __version__ = "0.1.0"

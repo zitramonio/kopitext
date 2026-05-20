@@ -36,6 +36,8 @@ coverage.xml
 # Local workspace tooling
 .superpowers/
 .worktrees/
+context/
+docs/superpowers/
 
 # IDE/editor and OS files
 .idea/

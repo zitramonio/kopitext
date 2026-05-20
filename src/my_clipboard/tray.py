@@ -40,7 +40,7 @@ def create_default_icon() -> QIcon:
     font.setBold(True)
     font.setPixelSize(30)
     painter.setFont(font)
-    painter.drawText(pixmap.rect(), Qt.AlignmentFlag.AlignCenter, "MC")
+    painter.drawText(pixmap.rect(), Qt.AlignmentFlag.AlignCenter, "KT")
     painter.end()
 
     return QIcon(pixmap)
@@ -59,7 +59,7 @@ class TrayController:
 
         self._tray = QSystemTrayIcon(create_tray_icon())
         self._menu = self._create_menu()
-        self._tray.setToolTip("My Clipboard")
+        self._tray.setToolTip("КопиТекст")
         self._tray.setContextMenu(self._menu)
         self._tray.activated.connect(self._handle_activated)
 

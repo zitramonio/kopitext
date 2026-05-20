@@ -1,7 +1,7 @@
 [project]
-name = "my-clipboard"
-version = "0.1.0"
-description = "Windows tray clipboard snippet helper"
+name = "kopitext"
+version = "1.0.0"
+description = "KopiText: Windows tray app for quick reusable text snippets"
 requires-python = ">=3.11"
 dependencies = [
   "PySide6",

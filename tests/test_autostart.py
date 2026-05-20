@@ -52,19 +52,19 @@ class FakeWinreg:
 
 
 def test_build_run_command_quotes_exe_path():
-    command = build_run_command(r"C:\Program Files\MyClipboard\my_clipboard.exe")
+    command = build_run_command(r"C:\Program Files\KopiText\KopiText.exe")
 
-    assert command == r'"C:\Program Files\MyClipboard\my_clipboard.exe"'
+    assert command == r'"C:\Program Files\KopiText\KopiText.exe"'
 
 
 def test_build_run_command_defaults_to_sys_executable(monkeypatch):
-    monkeypatch.setattr(autostart.sys, "executable", r"C:\Program Files\MyClipboard\my_clipboard.exe")
+    monkeypatch.setattr(autostart.sys, "executable", r"C:\Program Files\KopiText\KopiText.exe")
 
-    assert build_run_command() == r'"C:\Program Files\MyClipboard\my_clipboard.exe"'
+    assert build_run_command() == r'"C:\Program Files\KopiText\KopiText.exe"'
 
 
-def test_app_run_name_is_my_clipboard():
-    assert APP_RUN_NAME == "MyClipboard"
+def test_app_run_name_is_kopitext():
+    assert APP_RUN_NAME == "KopiText"
 
 
 def test_set_autostart_enabled_sets_run_value(monkeypatch):
@@ -73,7 +73,7 @@ def test_set_autostart_enabled_sets_run_value(monkeypatch):
 
     autostart.set_autostart_enabled(
         True,
-        r"C:\Program Files\MyClipboard\my_clipboard.exe",
+        r"C:\Program Files\KopiText\KopiText.exe",
     )
 
     assert fake_winreg.open_key_calls == [
@@ -85,7 +85,7 @@ def test_set_autostart_enabled_sets_run_value(monkeypatch):
             APP_RUN_NAME,
             0,
             fake_winreg.REG_SZ,
-            r'"C:\Program Files\MyClipboard\my_clipboard.exe"',
+            r'"C:\Program Files\KopiText\KopiText.exe"',
         ),
     ]
 

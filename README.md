@@ -1,23 +1,86 @@
-# My Clipboard
+# КопиТекст
 
-Local Windows tray app for copying frequently used text snippets.
+КопиТекст - локальное Windows-приложение для быстрого копирования часто используемых текстовых фраз. Приложение работает из системного трея, открывает компактное окно в правом нижнем углу экрана и позволяет скопировать нужный текст за пару кликов.
 
-## Development
+## Возможности
+
+- Быстрый доступ к сохраненным фразам из окна трея.
+- Папки одного уровня для группировки фраз.
+- Фразы с необязательным названием: если названия нет, в списке показывается начало текста.
+- Однострочное отображение длинных и многострочных фраз с обрезкой по ширине окна.
+- Копирование фразы или элемента истории одним кликом.
+- Поиск по папкам и фразам.
+- Добавление, редактирование и удаление папок и фраз.
+- Локальная история системного текстового буфера: последние 10 текстовых значений.
+- Настройки автозапуска вместе с Windows и включения истории буфера.
+- Сборка в `.exe` без консольного окна и установщик для Windows.
+
+## Приватность
+
+КопиТекст хранит данные только локально и не делает сетевых запросов.
+
+Пользовательские данные находятся в `%APPDATA%\KopiText`:
+
+- `data.json` - папки, фразы и история буфера обмена;
+- `settings.json` - настройки приложения.
+
+Ранние локальные сборки проекта использовали `%APPDATA%\MyClipboard`. При запуске КопиТекст копирует оттуда `data.json` и `settings.json` в новую папку, если новые файлы еще не созданы.
+
+История буфера обмена сохраняет только текст, хранит не больше 10 элементов и может быть отключена в настройках. Для паролей и других секретов лучше использовать отдельный менеджер паролей: системный буфер обмена доступен другим приложениям в пользовательской сессии Windows.
+
+## Установка
+
+Скачайте последнюю версию на странице [Releases](https://github.com/zitramonio/kopitext/releases/latest):
+
+- `KopiTextSetup.exe` - обычный установщик Windows;
+- `KopiText.zip` - portable-архив со staging-сборкой.
+
+После установки приложение запускается как `KopiText.exe` и появляется в системном трее.
+
+## Разработка
+
+Требования:
+
+- Python 3.11+
+- Windows
+- Inno Setup 6, если нужен установщик
+
+Подготовка окружения:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-python -m pytest
+```
+
+Запуск из исходников:
+
+```powershell
 python -m my_clipboard
 ```
 
-## Build
+Тесты:
+
+```powershell
+python -m pytest
+```
+
+## Сборка
 
 ```powershell
 .\scripts\build.ps1
 ```
 
-The staged executable is written to `dist\staging\MyClipboard\MyClipboard.exe`.
-The portable package is written to `dist\MyClipboard.zip` and must stay under 100 MB.
-If Inno Setup is installed, the installer is written to `dist\installer\MyClipboardSetup.exe`.
+Скрипт собирает приложение без консольного окна и проверяет, что релизные пакеты меньше 100 МБ:
+
+- `dist\staging\KopiText\KopiText.exe` - staged executable;
+- `dist\KopiText.zip` - portable package;
+- `dist\installer\KopiTextSetup.exe` - установщик, если установлен Inno Setup.
+
+## Стек
+
+- Python
+- PySide6
+- PyInstaller
+- Inno Setup
+- pytest

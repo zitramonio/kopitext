@@ -15,10 +15,10 @@ if (Test-Path $localPython) {
 
 $iconPath = "src\my_clipboard\assets\tray_icon_variant3.ico"
 $distRoot = "dist\staging"
-$distDir = "$distRoot\MyClipboard"
+$distDir = "$distRoot\KopiText"
 
 & $python -m PyInstaller `
-    --name MyClipboard `
+    --name KopiText `
     --windowed `
     --noconfirm `
     --clean `
@@ -28,9 +28,9 @@ $distDir = "$distRoot\MyClipboard"
     --paths src `
     src/my_clipboard/__main__.py
 
-$exePath = "$distDir\MyClipboard.exe"
-$packagePath = "dist\MyClipboard.zip"
-$installerPath = "dist\installer\MyClipboardSetup.exe"
+$exePath = "$distDir\KopiText.exe"
+$packagePath = "dist\KopiText.zip"
+$installerPath = "dist\installer\KopiTextSetup.exe"
 
 if ($LASTEXITCODE -ne 0) {
     throw "PyInstaller failed with exit code $LASTEXITCODE"
@@ -66,7 +66,7 @@ if (-not $SkipInstaller) {
     }
 
     if ($innoCompiler) {
-        & $innoCompiler "installer\MyClipboard.iss"
+        & $innoCompiler "installer\KopiText.iss"
 
         if ($LASTEXITCODE -ne 0) {
             throw "Inno Setup failed with exit code $LASTEXITCODE"

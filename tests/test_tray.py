@@ -16,6 +16,7 @@ def test_tray_controller_keeps_context_menu_reference(monkeypatch):
 
     assert app is not None
     assert controller._tray.contextMenu() is controller._menu
+    assert controller._tray.toolTip() == "КопиТекст"
     assert [
         action.text()
         for action in controller._menu.actions()

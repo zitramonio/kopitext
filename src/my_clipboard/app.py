@@ -13,11 +13,12 @@ from my_clipboard.tray import TrayController
 from my_clipboard.ui.popup import PopupWindow, SettingsValue
 
 
-class MyClipboardApp:
+class KopiTextApp:
     def __init__(self) -> None:
         self.qt_app = QApplication.instance() or QApplication(sys.argv)
         self.qt_app.setQuitOnLastWindowClosed(False)
 
+        app_paths.migrate_legacy_app_data()
         self.data_path = app_paths.get_data_path()
         self.settings_path = app_paths.get_settings_path()
         self.data: AppData = storage.load_data(self.data_path)
@@ -71,5 +72,5 @@ class MyClipboardApp:
 
 
 def main() -> int:
-    app = MyClipboardApp()
+    app = KopiTextApp()
     return app.run()

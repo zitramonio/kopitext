@@ -187,10 +187,11 @@ class PopupWindow(QWidget):
         query: str,
         icon: QIcon | None = None,
     ) -> None:
-        if query and query not in text.casefold():
+        display_text = _single_line_text(text)
+        if query and query not in display_text.casefold():
             return
 
-        item = QListWidgetItem(text)
+        item = QListWidgetItem(display_text)
         if icon is not None:
             item.setIcon(icon)
         item.setData(Qt.ItemDataRole.UserRole, payload)
@@ -360,3 +361,7 @@ class PopupWindow(QWidget):
             value = dialog.value()
             self._settings.update(value)
             self._callbacks["update_settings"](value)
+
+
+def _single_line_text(text: str) -> str:
+    return " ".join(text.split())

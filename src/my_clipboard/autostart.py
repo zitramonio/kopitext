@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 
-APP_RUN_NAME = "MyClipboard"
+APP_RUN_NAME = "KopiText"
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
 
